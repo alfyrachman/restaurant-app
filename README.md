@@ -1,60 +1,71 @@
-# CodeIgniter 4 Framework
+# Restaurant App
 
-## What is CodeIgniter?
+Fondasi aplikasi restoran berbasis **CodeIgniter 4** dan **PHP**. Repositori ini masih berada pada **tahap awal pengembangan**: isinya adalah struktur bawaan CodeIgniter 4 dengan controller `Home` dan halaman welcome standar, dan fitur restoran belum dikembangkan.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+> Status: fondasi/scaffold. README ini menjelaskan cara menjalankan fondasinya, bukan fitur restoran yang sudah jadi.
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Teknologi
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+- CodeIgniter 4
+- PHP 8.x
+- Composer
+- MySQL/MariaDB (disiapkan melalui konfigurasi database CI4)
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Cara Menjalankan
 
-## Important Change with index.php
+### Prasyarat
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+- PHP 8.1+ beserta ekstensi standar CodeIgniter 4
+- Composer
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+### Langkah
 
-**Please** read the user guide for a better explanation of how CI4 works!
+1. **Install dependency**
 
-## Repository Management
+   ```bash
+   composer install
+   ```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+2. **Siapkan environment**
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+   ```bash
+   cp env .env
+   ```
 
-## Contributing
+   Sesuaikan konfigurasi aplikasi dan koneksi database pada `.env` bila diperlukan.
 
-We welcome contributions from the community.
+3. **Jalankan server pengembangan**
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
+   ```bash
+   php spark serve
+   ```
 
-## Server Requirements
+   Buka `http://localhost:8080` — halaman yang tampil adalah halaman welcome bawaan CodeIgniter 4.
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+## Pengujian
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```bash
+phpunit
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+## Struktur Singkat
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```text
+app/
+  Config/           Konfigurasi bawaan CodeIgniter 4
+  Controllers/      Home (controller bawaan) dan BaseController
+  Models/           Masih kosong — model restoran belum dibuat
+  Views/            welcome_message.php dan halaman error bawaan
+public/             Web root dan front controller (index.php)
+system/             Inti framework CodeIgniter 4
+tests/              Contoh pengujian bawaan CI4
+writable/           Cache, log, dan session
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Rencana Pengembangan
+
+Fitur restoran (menu, pesanan, dan sebagainya) belum dimulai. Bagian ini akan diperbarui setelah fitur pertama dikembangkan, agar README selalu mencerminkan isi repositori yang sebenarnya.
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT (mengikuti lisensi bawaan CodeIgniter 4 pada repositori ini).
